@@ -28,7 +28,6 @@ CATEGORIES = [
 ]
 
 LOCATIONS = {
-    "Mumbai, Maharashtra": ["mumbai"],
     "Thane, Maharashtra": ["thane"],
     "Pune, Maharashtra": ["pune"],
     "Bangalore, Karnataka": ["bangalore", "bengaluru"],
@@ -68,11 +67,12 @@ def normalize_category(category):
 
 def normalize_location(location):
     value = clean_text(location)
+
     for canonical, aliases in LOCATIONS.items():
         if value == canonical.lower() or value in aliases:
             return canonical
-    return value.title() if value else ""
 
+    return None
 
 def normalize_event(event):
     value = clean_text(event)

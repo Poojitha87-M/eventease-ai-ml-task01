@@ -1,3 +1,4 @@
+
 import json
 import math
 
@@ -145,9 +146,8 @@ def get_recommendations(request):
         request.get("category", "")
     )
 
-    location = normalize_location(
-        request.get("location", "")
-    )
+    location_input = request.get("location", "")
+    location = normalize_location(location_input)
 
     event = normalize_event(
         request.get("event", "")
@@ -195,7 +195,10 @@ def get_recommendations(request):
     if not location:
         return {
             "success": False,
-            "message": "Location is required.",
+            "message": (
+                "Invalid or unsupported location. "
+                "Supported locations are Thane, Pune, and Bangalore."
+            ),
             "recommendations": [],
         }
 
