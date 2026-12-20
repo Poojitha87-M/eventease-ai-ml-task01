@@ -1,0 +1,1 @@
+from src.recommendation_api import app
